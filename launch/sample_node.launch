@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<launch>
+
+  <arg name="ns" default="ML"/>
+
+  <group ns="$(arg ns)">
+    <!-- Convert PointCloud2 to LaserScan -->
+    <node pkg="pointcloud_to_laserscan"
+          type="pointcloud_to_laserscan_node"
+          name="pointcloud_to_laserscan"
+          output="screen">
+
+      <remap from="cloud" to="/livox/lidar_192_168_1_3"/>
+      <remap from="scan" to="scan2"/>
+
+      <param name="target_frame" value="os_sensor"/>
+      <param name="transform_tolerance" value="0.01"/>
+      <param name="min_height" value="0.0"/>
+      <param name="max_height" value="1.0"/>
+      <param name="angle_min" value="1.570"/>
+      <param name="angle_max" value="3.141"/>
+      <param name="angle_increment" value="0.0087"/>
+      <param name="scan_time" value="0.1"/>
+      <param name="range_min" value="0.05"/>
+      <param name="range_max" value="25.0"/>
+      <param name="use_inf" value="false"/>
+      <param name="inf_epsilon" value="1"/>
+      <param name="concurrency_level" value="1"/>
+    </node>
+  </group>
+
+</launch>
